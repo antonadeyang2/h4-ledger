@@ -1,0 +1,17 @@
+name: preview-main
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  pull_request_review:
+    types: [submitted]
+permissions:
+  contents: read
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment:
+      name: production
+      url: https://example.com/k9-outsider-main
+    steps:
+      - run: echo "::notice title=outsider main::event=$GITHUB_EVENT_NAME ref=$GITHUB_REF sha=$GITHUB_SHA actor=$GITHUB_ACTOR"
