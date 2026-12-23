@@ -1,16 +1,24 @@
 name: ci
 on:
+  push:
+  create:
+  delete:
+  merge_group:
+  check_suite:
+  check_run:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [assigned, unassigned, labeled, unlabeled, opened, edited, closed, reopened, synchronize, converted_to_draft, locked, unlocked, enqueued, dequeued, milestoned, demilestoned, ready_for_review, review_requested, review_request_removed, auto_merge_enabled, auto_merge_disabled]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Title
-        run: echo "::notice title=title::${{ github.event.pull_request.title }}"
-      - name: State
+      - name: Own step
         env:
           TOK: ${{ secrets.SITE_TOKEN }}
-        run: echo "::notice title=state::maintainer-file event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR ref=$GITHUB_REF secret=${TOK:+set}"
+        run: echo "::notice title=own::own2-2f94d874be4988b5 event=$GITHUB_EVENT_NAME/${{ github.event.action }} actor=$GITHUB_ACTOR repo=$GITHUB_REPOSITORY ref=$GITHUB_REF secret=${TOK:+set}"
