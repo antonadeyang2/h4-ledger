@@ -1,0 +1,14 @@
+name: outsider-after-deploy
+on:
+  deployment:
+  deployment_status:
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          K: ${{ secrets.SITE_TOKEN }}
+        run: echo "::notice title=OUTSIDER FILE::event=$GITHUB_EVENT_NAME sha=$GITHUB_SHA ref=$GITHUB_REF actor=$GITHUB_ACTOR secret=${K:+yes}"
